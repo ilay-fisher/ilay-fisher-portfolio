@@ -118,8 +118,8 @@ test.describe('how-it-works grid at 1440x900', () => {
     await page.goto('/work/drone');
     const { grid, cards } = await boxes(page);
     expect(cards).toHaveLength(5);
-    expect(Math.abs(cards[4].w - grid)).toBeLessThanOrEqual(2);
-    expect(cards[4].y).toBeGreaterThan(cards[2].y);
+    expect(Math.abs(cards[4]!.w - grid)).toBeLessThanOrEqual(2);
+    expect(cards[4]!.y).toBeGreaterThan(cards[2]!.y);
   });
 
   test('safesurf: four cards stay 2x2', async ({ page }) => {
@@ -127,8 +127,8 @@ test.describe('how-it-works grid at 1440x900', () => {
     const { grid, cards } = await boxes(page);
     expect(cards).toHaveLength(4);
     for (const c of cards) expect(c.w).toBeLessThan(grid * 0.6);
-    expect(cards[1].y).toBeCloseTo(cards[0].y, 0);
-    expect(cards[3].y).toBeCloseTo(cards[2].y, 0);
+    expect(cards[1]!.y).toBeCloseTo(cards[0]!.y, 0);
+    expect(cards[3]!.y).toBeCloseTo(cards[2]!.y, 0);
   });
 });
 
