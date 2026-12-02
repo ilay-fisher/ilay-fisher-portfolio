@@ -103,6 +103,54 @@ for (const p of PAGES) {
   });
 }
 
+test.describe('how-it-works grid at 1440x900', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  const boxes = (page: import('@playwright/test').Page) =>
+    page.locator('.case__how').evaluate((ol) => ({
+      grid: ol.getBoundingClientRect().width,
+      cards: [...ol.children].map((c) => {
+        const r = c.getBoundingClientRect();
+        return { w: r.width, x: r.x, y: r.y };
+      }),
+    }));
+
+  test('drone: the odd last card spans the full grid width', async ({ page }) => {
+    await page.goto('/work/drone');
+    const { grid, cards } = await boxes(page);
+    expect(cards).toHaveLength(5);
+    expect(Math.abs(cards[4]!.w - grid)).toBeLessThanOrEqual(2);
+    expect(cards[4]!.y).toBeGreaterThan(cards[2]!.y);
+  });
+
+  test('drone: the spanning card body keeps the same measure as card 1', async ({ page }) => {
+    await page.goto('/work/drone');
+    const w = await page
+      .locator('.case__how')
+      .evaluate((ol) =>
+        [0, 4].map((i) => ol.children[i]!.querySelector('p')!.getBoundingClientRect().width),
+      );
+    expect(Math.abs(w[1]! - w[0]!)).toBeLessThanOrEqual(1);
+  });
+
+  test('xray: four cards stay 2x2', async ({ page }) => {
+    await page.goto('/work/xray');
+    const { grid, cards } = await boxes(page);
+    expect(cards).toHaveLength(4);
+    for (const c of cards) expect(c.w).toBeLessThan(grid * 0.6);
+    expect(cards[1]!.y).toBeCloseTo(cards[0]!.y, 0);
+    expect(cards[3]!.y).toBeCloseTo(cards[2]!.y, 0);
+  });
+
+  test('safesurf: four cards stay 2x2', async ({ page }) => {
+    await page.goto('/work/safesurf');
+    const { grid, cards } = await boxes(page);
+    expect(cards).toHaveLength(4);
+    for (const c of cards) expect(c.w).toBeLessThan(grid * 0.6);
+    expect(cards[1]!.y).toBeCloseTo(cards[0]!.y, 0);
+    expect(cards[3]!.y).toBeCloseTo(cards[2]!.y, 0);
+  });
+});
+
 test.describe('entrance with motion', () => {
   test.use({ reducedMotion: 'no-preference' });
   test('the page content arrives and ends fully visible', async ({ page }) => {

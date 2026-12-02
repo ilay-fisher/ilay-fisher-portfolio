@@ -30,6 +30,24 @@ describe('case studies', () => {
     expect(find('xray').numbers?.map((n) => n.value)).toEqual(['~95%', '43.7%', '4/4']);
   });
 
+  it('describes the drone backend as microservices', () => {
+    const d = caseStudies.find((c) => c.id === 'drone')!;
+    expect(d.metaDescription).toBe(
+      'Drone sandbox: C++17 A* and D* Lite compiled to WebAssembly, replanning a route in real time. React, Fastify microservices and PostgreSQL.',
+    );
+    expect(d.built[2]).toBe(
+      'Fastify microservices behind an API gateway: a scenarios service and a telemetry service, each with its own PostgreSQL database, calling each other over HTTP.',
+    );
+    expect(d.how).toHaveLength(5);
+    expect(d.how[4]).toEqual({
+      title: 'Each service owns its data.',
+      body: 'Scenarios and telemetry each have their own PostgreSQL database and role. A run that names a scenario is checked with the scenarios service over HTTP, and deleting a scenario tells telemetry to clear the link. Only the gateway is exposed.',
+    });
+    expect(d.note).toBe(
+      'The live demo runs in the browser only. It has no backend, so saving and loading scenarios is off there. The full stack (gateway, two services, PostgreSQL) runs locally with Docker Compose.',
+    );
+  });
+
   it('keeps the case studies in project order: SafeSurf, X-Ray, Drone', () => {
     expect(caseStudies.map((c) => c.id)).toEqual(['safesurf', 'xray', 'drone']);
   });

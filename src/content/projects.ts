@@ -119,7 +119,7 @@ export const projects: Project[] = [
     points: [
       'A* searches from scratch on every replan. D* Lite keeps its values and repairs only what changed.',
       '8-connected grid, octile heuristic, no corner cutting. Wind zones cost 4x.',
-      'React, TypeScript and Canvas render at 60 FPS. Fastify and PostgreSQL store scenarios and telemetry.',
+      'React, TypeScript and Canvas render at 60 FPS. Behind an API gateway, two Fastify microservices (scenarios and telemetry) each own a PostgreSQL database.',
     ],
     stack: [
       'C++17',
@@ -129,8 +129,9 @@ export const projects: Project[] = [
       'TypeScript',
       'Canvas',
       'Fastify',
+      'Microservices',
       'PostgreSQL',
-      'Docker',
+      'Docker Compose',
     ],
     links: [
       { label: 'Live demo', href: 'https://ilay-fisher.github.io/drone-obstacle-sandbox/' },

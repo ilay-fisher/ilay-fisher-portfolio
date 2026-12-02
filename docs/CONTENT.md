@@ -127,17 +127,17 @@ what it misses. Optional small "Writing" strip that links to LinkedIn; no post t
 - Stack: Kotlin, Java, GeckoView, Android device-owner APIs, TFLite, React, Firebase
 - Do not show prices.
 
-### 3. Autonomous Drone & Obstacle-Avoidance Sandbox (order changed 2026-11-19)
+### 3. Autonomous Drone & Obstacle-Avoidance Sandbox (order changed 2026-11-19; backend copy updated 2026-12-02)
 
 - Repo: https://github.com/ilay-fisher/drone-obstacle-sandbox
 - Live demo: https://ilay-fisher.github.io/drone-obstacle-sandbox/
 - What: a browser sandbox where a drone plans and re-plans its route through a city grid in
   real time. Pathfinding engine in C++17 (A* and incremental D* Lite) compiled to
-  WebAssembly; React + TypeScript + Canvas renders at 60 FPS; Fastify + PostgreSQL stores
-  scenarios and telemetry.
+  WebAssembly; React + TypeScript + Canvas renders at 60 FPS; an API gateway fronts two
+  Fastify microservices (scenarios, telemetry), each with its own PostgreSQL database, run with Docker Compose.
 - Key ideas: A* searches from scratch on every replan; D* Lite keeps its values and repairs
   only what changed. 8-connected grid, octile heuristic, no corner cutting, wind zones cost 4x.
-- Stack: C++17, Emscripten, WebAssembly, React, TypeScript, Canvas, Fastify, PostgreSQL, Docker
+- Stack: C++17, Emscripten, WebAssembly, React, TypeScript, Canvas, Fastify, Microservices, PostgreSQL, Docker Compose
 - Local source for reference and screenshot: `/Users/ilayfisher/Documents/proj1` (`docs/screenshot.png`)
 
 ### 2. Multi-Modal Visual QA & Anomaly X-Ray Lens
