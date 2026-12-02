@@ -8,7 +8,7 @@ Branch `feat/about-experience-contact`.
   `decoding=async`, "IF" monogram on error), thesis as the summary, SafeSurf origin story, availability line with the
   `--pass` dot, "What I built" as a label/value spec list (one `Reveal`), stack tags, and a Writing strip (blurb, six topic
   tags, link to LinkedIn; no post text). Spec labels (Browser, Enforcement, ...) are a local array in the section.
-- **Experience**: four bench readings (false-block 36.6% to 14.2%, 22+ releases, 3-month beta, 10 students) in one rig
+- **Experience**: four bench readings (false-block 36.6% to 14.2%, 22+ releases, 3-month beta, 12 students) in one rig
   (one `Reveal`), a timeline (`<ol>`) of the three roles, then education as a spec list. Count-up is the pure
   `countUpValue` + `formatReading`; the GSAP tween runs once at 90% of the viewport. The final value is in the DOM from the
   start; assistive tech reads a visually hidden sentence. Reduced motion: no tween at all.

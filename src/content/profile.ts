@@ -139,9 +139,9 @@ export const profile: Profile = {
       org: 'Magshimim Cyber Program',
       period: 'Oct 2025 to Oct 2026',
       kind: 'Part-time',
-      summary: 'Taught advanced C to 10 students and directed their capstone.',
+      summary: 'Taught advanced C to 12 students and directed their capstone.',
       highlights: [
-        'Instructed 10 students in advanced C: pointers, memory allocation, complexity and linked lists',
+        'Instructed 12 students in advanced C: pointers, memory allocation, complexity and linked lists',
         'Directed their capstone project, a modular GIF playback engine, and guided the group through file I/O parsing',
       ],
     },
