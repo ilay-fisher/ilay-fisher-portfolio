@@ -149,7 +149,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'drone',
     metaDescription:
-      'Drone sandbox: C++17 A* and D* Lite compiled to WebAssembly, replanning a route in real time. React, Fastify and PostgreSQL.',
+      'Drone sandbox: C++17 A* and D* Lite compiled to WebAssembly, replanning a route in real time. React, Fastify microservices and PostgreSQL.',
     problem: [
       'A drone has a route through a city grid. Then an obstacle lands on it.',
       'The planner has to answer again, fast, every time something changes, while the page keeps drawing at 60 FPS.',
@@ -157,7 +157,7 @@ export const caseStudies: CaseStudy[] = [
     built: [
       'A pathfinding engine in C++17 with A* and incremental D* Lite, compiled to WebAssembly with Emscripten.',
       'A React, TypeScript and Canvas app that draws the city, the route and the drone at 60 FPS.',
-      'A Fastify and PostgreSQL service that stores scenarios and mission telemetry.',
+      'Fastify microservices behind an API gateway: a scenarios service and a telemetry service, each with its own PostgreSQL database, calling each other over HTTP.',
       'The same algorithms in TypeScript, used as a fallback when the Wasm build is missing.',
     ],
     how: [
@@ -177,6 +177,10 @@ export const caseStudies: CaseStudy[] = [
         title: 'The engine and the canvas share memory.',
         body: 'The grid, the visited heat and the path live in WebAssembly memory. The canvas reads them through views, without copying.',
       },
+      {
+        title: 'Each service owns its data.',
+        body: 'Scenarios and telemetry each have their own PostgreSQL database and role. A run that names a scenario is checked with the scenarios service over HTTP, and deleting a scenario tells telemetry to clear the link. Only the gateway is exposed.',
+      },
     ],
     numbers: [
       { value: '60 FPS', label: 'canvas render rate' },
@@ -191,7 +195,7 @@ export const caseStudies: CaseStudy[] = [
         height: 900,
       },
     ],
-    note: 'The live demo runs in the browser only. It has no backend, so saving and loading scenarios is off there. The full stack runs locally with Docker.',
+    note: 'The live demo runs in the browser only. It has no backend, so saving and loading scenarios is off there. The full stack (gateway, two services, PostgreSQL) runs locally with Docker Compose.',
   },
 ];
 
