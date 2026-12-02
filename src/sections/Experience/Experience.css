@@ -164,6 +164,17 @@
   align-content: start;
   padding: var(--space-5);
 }
+.education__grid > *,
+.education__courses .tag-list {
+  min-width: 0;
+}
+/* long course names (e.g. the AWS course line) wrap inside the pill instead of widening the card at phone width */
+.education__courses .tag {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.3;
+  padding-block: var(--space-1);
+}
 .education dt {
   justify-self: start;
 }
