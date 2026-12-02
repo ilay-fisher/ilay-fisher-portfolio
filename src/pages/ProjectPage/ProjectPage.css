@@ -189,12 +189,11 @@
   .case__how {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* An odd last card would sit alone in its row: let it span both columns, body kept at the other cards' measure. */
+  /* An odd last card would sit alone in its row: let it span both columns. Its right padding grows by the empty
+     half-column (percentages resolve against the grid width), so its body keeps exactly the other cards' measure. */
   .case__how > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
-  }
-  .case__how > :last-child:nth-child(odd) p {
-    max-width: 560px;
+    padding-right: calc(var(--space-6) + (100% + var(--space-3)) / 2);
   }
 }
 
