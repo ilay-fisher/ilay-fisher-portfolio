@@ -90,7 +90,7 @@ describe('profile', () => {
     expect(profile.education.average).toBe(85);
     expect(profile.education.period).toBe('2024 to July 2027 (expected)');
     expect(profile.education.courses).toEqual(
-      expect.arrayContaining(['Operating Systems (Linux)', 'Computer Networks']),
+      expect.arrayContaining(['Operating Systems (Linux)', 'Computer Networks (TCP/IP, servers)']),
     );
   });
 

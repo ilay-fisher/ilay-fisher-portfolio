@@ -91,7 +91,7 @@ Section title: "What I have shipped and taught." Readings: false-block rate 36.6
    - Instructed 12 students in advanced C: pointers, memory allocation, complexity and linked lists
    - Directed their capstone project, a modular GIF playback engine, and guided the group through file I/O parsing
 3. **Technology Instructor, AharayTech (8200 Alumni Association)** — Apr 2024 to Oct 2026
-   - Taught Python and web development (scholarship program)
+   - Taught Python and web development to 10 students (scholarship program)
 4. **Team Member, Rafael Advanced Defense Systems** — Dec 2023 to Aug 2024 (name and dates only)
    - Rafael: name and dates only, details confidential (owner, 2026-11-19)
 5. **Squad Commander, Combat Engineering Corps** — Nov 2019 to Jul 2023, military service
@@ -99,11 +99,11 @@ Section title: "What I have shipped and taught." Readings: false-block rate 36.6
 ## Education
 
 - **Ruppin Academic Center** — B.Sc. Computer Science, 2024 to July 2027 (expected), grade average 85
-- Courses: Operating Systems (Linux), Computer Networks, Algorithms, Data structures, Computer architecture, OOP, Machine learning, Big data. Teamwork in university group projects.
+- Courses: Operating Systems (Linux), Computer Networks (TCP/IP, servers), Algorithms, Data structures, Computer architecture, OOP, Machine learning, Big data. Teamwork in university group projects. AWS Cloud Practitioner Essentials course, Nov 2026.
 
 ## Writing
 
-Ilay writes on LinkedIn (1,100+ followers) about how content filtering works on Android.
+Ilay writes on LinkedIn (1,300+ followers) about how content filtering works on Android.
 A six-part series covers: DNS filtering, VPN filtering, filtered browsers, filtered SIMs,
 accessibility-service filtering, kosher SIMs. Each post lists what the method catches and
 what it misses. Optional small "Writing" strip that links to LinkedIn; no post text copied.

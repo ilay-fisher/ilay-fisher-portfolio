@@ -151,8 +151,8 @@ export const profile: Profile = {
       org: 'AharayTech (8200 Alumni Association)',
       period: 'Apr 2024 to Oct 2026',
       kind: 'Instructor',
-      summary: 'Taught Python and web development.',
-      highlights: ['Taught Python and web development (scholarship program)'],
+      summary: 'Taught Python and web development to 10 students (scholarship program).',
+      highlights: ['Taught Python and web development to 10 students (scholarship program)'],
     },
     {
       id: 'rafael',
@@ -180,7 +180,7 @@ export const profile: Profile = {
     average: 85,
     courses: [
       'Operating Systems (Linux)',
-      'Computer Networks',
+      'Computer Networks (TCP/IP, servers)',
       'Algorithms',
       'Data structures',
       'Computer architecture',
@@ -188,11 +188,12 @@ export const profile: Profile = {
       'Machine learning',
       'Big data',
       'Group projects',
+      'AWS Cloud Practitioner Essentials course, Nov 2026',
     ],
   },
   writing: {
     blurb:
-      'I write on LinkedIn (1,100+ followers) about how content filtering works on Android. A six-part series covers each method and lists what it catches and what it misses.',
+      'I write on LinkedIn (1,300+ followers) about how content filtering works on Android. A six-part series covers each method and lists what it catches and what it misses.',
     url: 'https://www.linkedin.com/in/ilay-fisher/',
     topics: [
       'DNS filtering',
