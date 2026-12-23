@@ -3,7 +3,7 @@
 Owner feedback: "the projects should have different tab that will explain on them more."
 
 ## What was built
-- One page per project: `/work/safesurf`, `/work/drone`, `/work/xray`.
+- One page per project: `/work/safesurf`, `/work/xray`.
 - Each home ProjectFrame has a "Read the case study" key. It is a real `<a href>`: same tab on click, new tab on middle or cmd click.
 - Page: back key to `/#<id>`, title, bench pills, links, stage (SafeSurf rig or real screenshot), problem, what I built, how it works, numbers, stack, previous/next project, contact CTA.
 - Rounded 404 for unknown `/work/*`. Each page sets title, meta description and scrolls to top. Spring entrance (`case-rise`), none under reduced motion.
@@ -27,7 +27,6 @@ Boot-time path switch (`parseRoute(location.pathname)` in `src/Root.tsx`) with `
 |---|---|
 | SafeSurf problem, built list, key ideas | CONTENT.md "About", "Projects 1" |
 | 36.6% -> 14.2%, 22+ releases, 3-month beta | CONTENT.md "Experience 1" |
-| Drone: A* vs D* Lite, 8-connected grid, wind 4x, 60 FPS, browser-only demo | CONTENT.md "Projects 2"; proj1 README |
 | X-Ray pipeline, composite baseline/gap/target, upscale under 75 px up to 4x, ~95%, 43.7%, 4/4 vs 3/4 local | CONTENT.md "Projects 3"; proj2 README |
 | Screenshots | proj1 docs/screenshot.png; proj2 docs/images/xray-lens-ui.png, haiku-u2.png (WebP) |
 
@@ -45,5 +44,4 @@ Boot-time path switch (`parseRoute(location.pathname)` in `src/Root.tsx`) with `
 - Port 5189 was held by another worker's dev server (feat/hero-v3), so I used 5199 for preview and e2e. Did not kill it.
 - SafeSurf has no real screenshot, so the page shows the live rig.
 - X-Ray screenshot is demo mode; caption says so.
-- Drone report's measured findings (docs/reports/drone.md) left off: CONTENT.md is the only fact source.
 - Firebase header order verified by unit test only.

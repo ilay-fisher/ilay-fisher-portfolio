@@ -1,7 +1,7 @@
 # Content — source of truth for site copy
 
-All facts below were gathered from Ilay's LinkedIn profile, safesurfsite.com and the two
-project READMEs on 2026-11-18. Do not invent facts, numbers, employers or dates. If a
+All facts below were gathered from Ilay's LinkedIn profile, safesurfsite.com and the project
+READMEs on 2026-11-18. Do not invent facts, numbers, employers or dates. If a
 section needs a fact that is not here, leave it out and note it in your report.
 
 **Rewritten for job search from the CVs, 2026-11-19.** The site now aims at student, junior and
@@ -71,7 +71,7 @@ Only number: the 637-line release script. No time-saved claims, user counts or l
 - Release-manager agent (pill "Release"): "Cuts a SafeSurf and SafeGuard release end to end: version bump, builds and signs both Android APKs, checksums, upload to Firebase Storage and a Remote Config update. It runs on top of a 637-line release script."
 - Manager and subagent orchestration (pill "Orchestration"): "A manager agent splits the work into tasks and hands each one to its own subagent. Every subagent works in its own git worktree and branch, runs its own tests and opens a pull request. CI runs checks and end-to-end tests on every PR. The manager reviews the diff, screenshots and CI results, checks a production build, then squash-merges and deploys. This site is built this way."
 - Skills, plugins and scheduled tasks (pill "Skills"): "I write my own skills, plugins and scheduled tasks for repeated work. Examples: finding a bug's root cause from live evidence before any code edit, verifying Android changes on an emulator, cutting app releases, scanning job listings, and drafting posts with a writer agent and reviewer agents that argue until they agree."
-- Project order is now SafeSurf (CASE-01), X-Ray Lens (CASE-02), Drone (CASE-03). SafeSurf also shows 14.2% (false blocks from the on-device image model, down from 36.6%) and 7.6 ms median on arm64 beside its demo.
+- Project order is now SafeSurf (CASE-01), X-Ray Lens (CASE-02). SafeSurf also shows 14.2% (false blocks from the on-device image model, down from 36.6%) and 7.6 ms median on arm64 beside its demo.
 
 ## Experience
 
@@ -127,19 +127,6 @@ what it misses. Optional small "Writing" strip that links to LinkedIn; no post t
 - Stack: Kotlin, Java, GeckoView, Android device-owner APIs, TFLite, React, Firebase
 - Do not show prices.
 
-### 3. Autonomous Drone & Obstacle-Avoidance Sandbox (order changed 2026-11-19; backend copy updated 2026-12-02)
-
-- Repo: https://github.com/ilay-fisher/drone-obstacle-sandbox
-- Live demo: https://ilay-fisher.github.io/drone-obstacle-sandbox/
-- What: a browser sandbox where a drone plans and re-plans its route through a city grid in
-  real time. Pathfinding engine in C++17 (A* and incremental D* Lite) compiled to
-  WebAssembly; React + TypeScript + Canvas renders at 60 FPS; an API gateway fronts two
-  Fastify microservices (scenarios, telemetry), each with its own PostgreSQL database, run with Docker Compose.
-- Key ideas: A* searches from scratch on every replan; D* Lite keeps its values and repairs
-  only what changed. 8-connected grid, octile heuristic, no corner cutting, wind zones cost 4x.
-- Stack: C++17, Emscripten, WebAssembly, React, TypeScript, Canvas, Fastify, Microservices, PostgreSQL, Docker Compose
-- Local source for reference and screenshot: `/Users/ilayfisher/Documents/proj1` (`docs/screenshot.png`)
-
 ### 2. Multi-Modal Visual QA & Anomaly X-Ray Lens
 
 - Repo: https://github.com/ilay-fisher/multimodal-visual-qa-xray-lens
@@ -165,7 +152,6 @@ Approved lines (use exactly):
   "Throw things at my name. Cheaper than therapy. It holds.", which is retired)
 - SafeSurf invitation (near the filter switch): "Go ahead, turn it off. Everyone tries. It waits."
 - SafeSurf delay lock (shown while an unlock request is waiting): "Want it now? So did I. Come back in an hour."
-- Drone invitation: "Get in its way. It won't take it personally. It re-plans."
 - Contact: "Throwing things was fun. Hiring me is more useful."
 - Footer: "You reached the bottom. Nothing broke. That's the point."
 

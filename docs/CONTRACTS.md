@@ -12,7 +12,6 @@ creates every shared file and a stub for every section, so `App.tsx` never chang
 | A   | `feat/hero`                     | `src/sections/Hero/**`, `e2e/hero.spec.ts`                                                                                                                                       | 5181 |
 | B   | `feat/about-experience-contact` | `src/sections/About/**`, `src/sections/Experience/**`, `src/sections/Contact/**`, `src/components/Nav/**`, `src/components/Footer/**`, `e2e/about.spec.ts`                       | 5182 |
 | C   | `feat/safesurf-demo`            | `src/sections/projects/SafeSurf/**`, `e2e/safesurf.spec.ts`                                                                                                                      | 5183 |
-| D   | `feat/drone-demo`               | `src/sections/projects/Drone/**`, `e2e/drone.spec.ts`                                                                                                                            | 5184 |
 | E   | `feat/xray-demo`                | `src/sections/projects/XRay/**`, `e2e/xray.spec.ts`                                                                                                                              | 5185 |
 | Q   | `fix/integration-qa`            | cross-cutting polish after A to E are merged                                                                                                                                     | 5186 |
 
@@ -36,7 +35,6 @@ src/
     Hero/index.tsx
     About/index.tsx
     projects/SafeSurf/index.tsx
-    projects/Drone/index.tsx
     projects/XRay/index.tsx
     Experience/index.tsx
     Contact/index.tsx
@@ -55,15 +53,14 @@ It renders one `<section>` through the shared `Section` component with these ids
 | About      | `about`      |
 | SafeSurf   | `safesurf`   |
 | XRay       | `xray`       |
-| Drone      | `drone`      |
 | Experience | `experience` |
 | AI         | `ai`         |
 | Contact    | `contact`    |
 
-Page order in `App.tsx`: Hero, About, SafeSurf, XRay, Drone, Experience, AI, Contact (AI section and project order: owner brief 2026-11-19; AI moved down the same day).
+Page order in `App.tsx`: Hero, About, SafeSurf, XRay, Experience, AI, Contact (AI section and project order: owner brief 2026-11-19; AI moved down the same day).
 
 Project sections use the shared `ProjectFrame` (title, one-line summary, stack tags, links,
-and a slot for the interactive demo) so the three project sections look like one family.
+and a slot for the interactive demo) so the project sections look like one family.
 
 ## Shared interfaces (F implements, everyone uses)
 
@@ -179,5 +176,5 @@ it fails `e2e/inner-scroll.spec.ts`. Details: `docs/DESIGN.md`, "Inner scroll ar
 ## Test ids
 
 Interactive demos expose stable hooks for Playwright:
-`data-testid="hero-canvas"`, `"safesurf-demo"`, `"drone-demo"`, `"xray-demo"`, plus
+`data-testid="hero-canvas"`, `"safesurf-demo"`, `"xray-demo"`, plus
 workstream-specific ids documented in each report.

@@ -1,7 +1,7 @@
 /** Typed project content. Source of truth for copy is docs/CONTENT.md. */
 
 /** Stable ids; they double as the section ids on the page. */
-export type ProjectId = 'safesurf' | 'drone' | 'xray';
+export type ProjectId = 'safesurf' | 'xray';
 
 /** An outbound link shown in a project's link row. */
 export interface ProjectLink {
@@ -31,7 +31,7 @@ export interface Project {
   image?: { src: string; alt: string };
 }
 
-/** The three projects, in page order (owner brief 2026-11-19). */
+/** The two projects, in page order (owner brief 2026-11-19). */
 export const projects: Project[] = [
   {
     id: 'safesurf',
@@ -106,40 +106,6 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/xray-benchmark.png',
       alt: 'X-Ray Lens benchmark output with flagged regions',
-    },
-  },
-  {
-    id: 'drone',
-    title: 'Autonomous Drone & Obstacle-Avoidance Sandbox',
-    caseNo: 'CASE-03',
-    status: 'Live demo',
-    challenge: "Block the drone's route.",
-    summary:
-      'A browser sandbox where a drone plans and re-plans its route through a city grid in real time. The pathfinding engine is C++17 compiled to WebAssembly.',
-    points: [
-      'A* searches from scratch on every replan. D* Lite keeps its values and repairs only what changed.',
-      '8-connected grid, octile heuristic, no corner cutting. Wind zones cost 4x.',
-      'React, TypeScript and Canvas render at 60 FPS. Behind an API gateway, two Fastify microservices (scenarios and telemetry) each own a PostgreSQL database.',
-    ],
-    stack: [
-      'C++17',
-      'Emscripten',
-      'WebAssembly',
-      'React',
-      'TypeScript',
-      'Canvas',
-      'Fastify',
-      'Microservices',
-      'PostgreSQL',
-      'Docker Compose',
-    ],
-    links: [
-      { label: 'Live demo', href: 'https://ilay-fisher.github.io/drone-obstacle-sandbox/' },
-      { label: 'Source', href: 'https://github.com/ilay-fisher/drone-obstacle-sandbox' },
-    ],
-    image: {
-      src: '/images/projects/drone-sandbox.png',
-      alt: 'The drone sandbox: a city grid with obstacles and a planned route',
     },
   },
 ];

@@ -75,7 +75,7 @@ export type Breakpoint = 'desktop' | 'mobile';
  * LinkedIn: a bevelled tile in the brand colour with the letters raised) or a `key` (a keycap, for marks with
  * no usable outline). The rest are the owner's projects.
  */
-export type Kind = 'key' | 'token' | 'badge' | 'shield' | 'logo' | 'drone' | 'lens';
+export type Kind = 'key' | 'token' | 'badge' | 'shield' | 'logo' | 'lens';
 export type ProjectKind = Exclude<Kind, 'key' | 'token' | 'badge'>;
 /** Surface treatment of the body. */
 export type Finish = 'anodised' | 'ceramic' | 'alloy';
@@ -237,7 +237,7 @@ interface ProjectDef {
   size: { w: number; h: number; d: number };
   /** Footprint circle radius before PIECE_SCALE. */
   radius: number;
-  /** Share of the bounding volume that is solid (a drone is mostly air). */
+  /** Share of the bounding volume that is solid. */
   fill: number;
   finish: Finish;
   shade: number;
@@ -270,18 +270,6 @@ const PROJECTS: Record<ProjectKind, ProjectDef> = {
     fill: 0.8,
     finish: 'ceramic',
     shade: 0.55,
-  },
-  drone: {
-    kind: 'drone',
-    label: 'Drone Sandbox quadcopter',
-    name: 'Drone Sandbox',
-    about: 'A quadcopter for Drone Sandbox, the browser drone route simulator.',
-    href: '#drone',
-    size: { w: 1.9, h: 0.42, d: 1.9 },
-    radius: 1.2,
-    fill: 0.3,
-    finish: 'alloy',
-    shade: 0.35,
   },
   lens: {
     kind: 'lens',
@@ -373,12 +361,12 @@ const EXTRA_KEYS: Record<Breakpoint, Record<'full' | 'lite', readonly string[]>>
 };
 const PROJECT_SETS: Record<Breakpoint, Record<'full' | 'lite', ProjectKind[]>> = {
   desktop: {
-    full: ['shield', 'logo', 'drone', 'lens'],
-    lite: ['shield', 'logo', 'drone', 'lens'],
+    full: ['shield', 'logo', 'lens'],
+    lite: ['shield', 'logo', 'lens'],
   },
   mobile: {
-    full: ['shield', 'logo', 'drone', 'lens'],
-    lite: ['shield', 'logo', 'drone', 'lens'],
+    full: ['shield', 'logo', 'lens'],
+    lite: ['shield', 'logo', 'lens'],
   },
 };
 

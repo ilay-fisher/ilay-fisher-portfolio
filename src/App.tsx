@@ -5,7 +5,6 @@ import About from './sections/About';
 import Contact from './sections/Contact';
 import Experience from './sections/Experience';
 import Hero from './sections/Hero';
-import Drone from './sections/projects/Drone';
 import SafeSurf from './sections/projects/SafeSurf';
 import XRay from './sections/projects/XRay';
 
@@ -19,7 +18,6 @@ export default function App() {
         <About />
         <SafeSurf />
         <XRay />
-        <Drone />
         <Experience />
         <AI />
         <Contact />

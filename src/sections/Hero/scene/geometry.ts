@@ -387,53 +387,6 @@ function buildLogo(spec: ObjectSpec, m: MaterialSet): Group {
   return group;
 }
 
-/** Quadcopter: a body with a camera pod, four diagonal arms, motors and ringed rotors. */
-function buildDrone(spec: ObjectSpec, m: MaterialSet): Group {
-  const { w, h } = spec.size;
-  const s = w / 1.9;
-  const group = new Group();
-  const hub = mesh(new RoundedBoxGeometry(0.78 * s, h * 0.8, 0.78 * s, 4, 0.16 * s), m.body);
-  group.add(hub);
-  const reach = w / 2 - 0.22 * s;
-  for (const a of [Math.PI / 4, -Math.PI / 4]) {
-    const arm = mesh(new RoundedBoxGeometry(reach * 2, 0.13 * s, 0.15 * s, 3, 0.05 * s), m.metal);
-    arm.rotation.y = a;
-    group.add(arm);
-  }
-  const o = (w / 2 - 0.33 * s) * 0.7071;
-  const y = h / 2 - 0.2 * s;
-  for (const sx of [-1, 1])
-    for (const sz of [-1, 1]) {
-      const foot = mesh(new CylinderGeometry(0.07 * s, 0.1 * s, 0.2 * s, 18), m.body);
-      foot.position.set(sx * o, -h / 2 + 0.1 * s, sz * o);
-      group.add(foot);
-      const motor = mesh(new CylinderGeometry(0.11 * s, 0.13 * s, 0.18 * s, 28), m.polished);
-      motor.position.set(sx * o, y - 0.02 * s, sz * o);
-      group.add(motor);
-      const ring = mesh(new TorusGeometry(0.3 * s, 0.035 * s, 12, 40), m.metal);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.set(sx * o, y, sz * o);
-      group.add(ring);
-      for (const a of [0.55, 0.55 + Math.PI / 2]) {
-        const blade = mesh(
-          new RoundedBoxGeometry(0.54 * s, 0.014 * s, 0.075 * s, 2, 0.006),
-          m.accent,
-        );
-        blade.position.set(sx * o, y + 0.08 * s, sz * o);
-        blade.rotation.y = a;
-        group.add(blade);
-      }
-    }
-  // Camera pod at the front (toward the viewer) and a status light at the back.
-  const pod = mesh(new SphereGeometry(0.17 * s, 24, 16), m.glass);
-  pod.position.set(0, -0.02 * s, 0.4 * s);
-  group.add(pod);
-  const led = mesh(new SphereGeometry(0.06 * s, 20, 12), m.accent);
-  led.position.set(0, h * 0.4, -0.3 * s);
-  group.add(led);
-  return group;
-}
-
 /** Magnifier: a brass ring around a glass disc that shows a tiny circuit, with a handle running to the lower right. */
 function buildLens(spec: ObjectSpec, m: MaterialSet): Group {
   const { w, h } = spec.size;
@@ -485,9 +438,7 @@ export function buildObject(spec: ObjectSpec, m: MaterialSet): BuiltObject {
             ? buildShield(spec, m)
             : spec.kind === 'logo'
               ? buildLogo(spec, m)
-              : spec.kind === 'drone'
-                ? buildDrone(spec, m)
-                : buildLens(spec, m);
+              : buildLens(spec, m);
   const hoverMaterials = [
     m.body,
     m.top,

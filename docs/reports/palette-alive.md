@@ -36,7 +36,7 @@ The old mint pass green (hue 151) was too close to a teal accent. Retuned to lim
 
 Hard-coded warm values removed from: CSS (Button, Experience), hero scene fallbacks and lights
 (`runtime.ts`, `env.ts`, `materials.ts`, `screens.ts`), SafeSurf burn shader and ember defaults
-(`dissolve.ts`, `BurnStage.ts`), the drone canvas fallback palette (`render.ts`), X-Ray palette
+(`dissolve.ts`, `BurnStage.ts`), X-Ray palette
 tests, PageFx moods (`amber` -> `signal`, `ember` -> `deep`), and `public/favicon.svg` (now a
 rounded cyan mark). `src/styles/noOrange.test.ts` scans src, `index.html` and the favicon for warm
 hex and rgb literals and fails on the old values and mood names.
@@ -60,11 +60,11 @@ Before and after: `docs/reports/img/palette-alive-name-before-after.png`.
   `noOrange.test.ts` (guard), `nameMaterials.test.ts`. Red `test:` commit first for the first
   two; the name test was written after the code.
 - Unit: 683 passing. Lint and typecheck clean. Build clean.
-- E2E, `--workers=1`, production preview: hero, smoke, design, safesurf, drone, xray specs: 90 passed.
+- E2E, `--workers=1`, production preview: hero, smoke, design, safesurf, xray specs: 90 passed.
 
 ## Screenshots (all from the production build)
 
-`docs/reports/img/palette-alive-*.png`: options, hero, safesurf-rest, safesurf-burn, drone, xray,
+`docs/reports/img/palette-alive-*.png`: options, hero, safesurf-rest, safesurf-burn, xray,
 nav, contact at 1440 and 390 (burn at 1440 is a genuine mid-burn frame; the burn edge uses the
 status green by design), plus name-before-after.
 

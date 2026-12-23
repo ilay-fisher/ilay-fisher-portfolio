@@ -18,9 +18,9 @@ export interface ProjectFrameProps {
 }
 
 /**
- * The shared shape of the three project sections: bench labels, a challenge headline,
+ * The shared shape of the project sections: bench labels, a challenge headline,
  * a one-line summary, the demo slot (a large rounded lit stage), then key points, links, numbers
- * and stack tags. Keeps SafeSurf, Drone and X-Ray looking like one family.
+ * and stack tags. Keeps SafeSurf and X-Ray looking like one family.
  */
 export function ProjectFrame({ project, children, demoLabel }: ProjectFrameProps) {
   const p = project;

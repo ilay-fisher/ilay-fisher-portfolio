@@ -4,7 +4,7 @@ Owner feedback: "the ai is too on top. it not need much focus." and "don't say t
 
 ## What changed
 
-- Page order: Hero, About, SafeSurf, X-Ray, Drone, Experience, **AI**, Contact. Nav: About, SafeSurf, X-Ray, Drone, Experience, AI. Order tests (unit and e2e), CONTRACTS.md updated.
+- Page order: Hero, About, SafeSurf, X-Ray, Experience, **AI**, Contact. Nav: About, SafeSurf, X-Ray, Experience, AI. Order tests (unit and e2e), CONTRACTS.md updated.
 - Quieter look: compact h2 (step-2), tighter section padding, smaller cards (24 px padding, smaller type, small pill and lamp, no glow, 2 px hover nudge). Still rounded bevel cards, no orange, no icons. Desktop: two cards side by side, third full width; one column on phones.
 - Bench pill "focus AI agents" removed.
 
@@ -18,7 +18,7 @@ Owner feedback: "the ai is too on top. it not need much focus." and "don't say t
 ## Not changed (for the owner to decide)
 
 - `index.html` title/meta ("...and AI Agents Developer", "Builds AI agents and runs SafeSurf...") and the About skill tags from #25 describe Ilay, not the projects, so they stay. Say if you want them reverted.
-- Project order SafeSurf, X-Ray, Drone stays (the SafeSurf on-device-model numbers are the project's own facts).
+- Project order SafeSurf, X-Ray stays (the SafeSurf on-device-model numbers are the project's own facts).
 
 ## Checks
 

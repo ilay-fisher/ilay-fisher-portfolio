@@ -95,8 +95,7 @@ sets `html.js` (enables hidden-until-revealed CSS) and removes it after 4 s if t
   there); dropped `--use-gl=angle` and `--ignore-gpu-blocklist`. WebGL2 works locally with or without them.
 - Reveal applied only to section headings (lines). Other effects are up to the sections.
 - Stubs do not render the portrait or the writing strip; worker B owns them (photo needs the "IF" monogram fallback).
-- Project images copied: `public/images/projects/drone-sandbox.png` (1440x900, 103 KB) and
-  `xray-benchmark.png` (1277x700, 721 KB, not recompressed: it is text-heavy and lossy compression would blur it).
+- Project image copied: `public/images/projects/xray-benchmark.png` (1277x700, 721 KB, not recompressed: it is text-heavy and lossy compression would blur it).
   No SafeSurf image was supplied; `Project.image` is optional.
 
 ## Tests

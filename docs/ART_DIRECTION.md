@@ -106,8 +106,8 @@ not a spreadsheet.
 - Each rig sits on a large rounded stage (radius 36) lit like a product shot.
 - Controls are physical: SafeSurf's filter is a real toggle switch with a throw and a snap,
   the delay lock is a dial or a ring with detents and weight, the X-Ray divider is a round
-  knob on a rail, drone tools are keycaps. Readouts are small instrument displays.
-- SafeSurf burn, drone wavefront and path, X-Ray scan and lock-on keep their briefs; restyle
+  knob on a rail. Readouts are small instrument displays.
+- SafeSurf burn, X-Ray scan and lock-on keep their briefs; restyle
   them into this material world and the new accent.
 
 ## Quality gates (manager checks each before merging)

@@ -75,7 +75,7 @@ describe('ProjectPage', () => {
 
   it('opens outbound project links in a new tab, safely', () => {
     render(<ProjectPage id="safesurf" />);
-    const live = screen.getAllByRole('link', { name: 'safesurfsite.com' })[0]!;
+    const live = screen.getAllByRole('link', { name: /safesurfsite\.com/ })[0]!;
     expect(live).toHaveAttribute('href', 'https://safesurfsite.com');
     expect(live).toHaveAttribute('target', '_blank');
     expect(live).toHaveAttribute('rel', expect.stringContaining('noopener'));

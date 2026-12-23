@@ -162,8 +162,6 @@ export class PhysicsWorld {
       q.setFromEuler(0, rotY, 0);
       body.addShape(new Box(new CVec3(hx, hy, hz)), new CVec3(0, y, 0), q);
     };
-    const addAt = (hx: number, hy: number, hz: number, x: number, y: number, z: number) =>
-      body.addShape(new Box(new CVec3(hx, hy, hz)), new CVec3(x, y, z));
     const prism = (poly: ReadonlyArray<[number, number]>, y = 0, thick = h, x = 0, z = 0) =>
       body.addShape(convexPrism(poly, thick), new CVec3(x, y, z));
     switch (spec.kind) {
@@ -186,22 +184,6 @@ export class PhysicsWorld {
         // A round token: a regular polygon prism that rolls a little and settles flat.
         prism(regularPolygon(18, w / 2));
         break;
-      case 'drone': {
-        // Hub, two crossed arms and four rotor guards: stays a sturdy compound when it lands on its side.
-        const s = w / 1.9;
-        add(0.4 * s, h / 2, 0.4 * s);
-        const arm = w / 2 - 0.22 * s;
-        add(arm, 0.07 * s, 0.08 * s, 0, Math.PI / 4);
-        add(arm, 0.07 * s, 0.08 * s, 0, -Math.PI / 4);
-        const o = (w / 2 - 0.33 * s) * 0.7071;
-        for (const sx of [-1, 1])
-          for (const sz of [-1, 1]) {
-            // Rotor guards sit below the hub's top, and skids reach the ground: upright is the stable pose.
-            addAt(0.33 * s, 0.05 * s, 0.33 * s, sx * o, h / 2 - 0.2 * s, sz * o);
-            addAt(0.1 * s, 0.1 * s, 0.1 * s, sx * o, -h / 2 + 0.1 * s, sz * o);
-          }
-        break;
-      }
       case 'lens': {
         // A magnifier: a ring at the upper left and a handle running down to the lower right.
         const u = w / 1.82;

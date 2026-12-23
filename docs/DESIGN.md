@@ -129,7 +129,7 @@ Light is one source, top left (`--light-angle: 135deg`), shared with the 3D hero
 
 `PageFx` mounts `.ambient` (three blurred radial `.pool`s) and `.grain` (SVG noise at low opacity,
 slowly drifting) behind and above the page. `data-mood` on `.ambient` is set from the section in
-view (hero, about, cool, signal, deep) and re-tints the pools over about 1.2 s. A grid draws a
+view (hero, about, cool, deep) and re-tints the pools over about 1.2 s. A grid draws a
 technical drawing; pools and grain read as light in a dark room, which suits lit objects.
 Under reduced motion the pools are static and `grain[data-moving]` is `false`.
 
