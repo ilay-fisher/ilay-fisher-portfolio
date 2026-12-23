@@ -21,5 +21,5 @@ export function parseRoute(pathname: string): Route {
 /** The clean URL of a project's case study page. */
 export const workPath = (id: ProjectId): string => `/work/${id}`;
 
-/** The home page, optionally at one of its sections (`/#drone`). */
+/** The home page, optionally at one of its sections (`/#xray`). */
 export const homeHref = (sectionId?: string): string => (sectionId ? `/#${sectionId}` : '/');

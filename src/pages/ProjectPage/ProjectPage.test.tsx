@@ -14,12 +14,12 @@ afterEach(() => {
 
 describe('ProjectPage', () => {
   it('renders the project title as the one h1 inside main', () => {
-    render(<ProjectPage id="drone" />);
+    render(<ProjectPage id="xray" />);
     const main = document.getElementById('main')!;
     expect(main).toBeInTheDocument();
     const h1 = within(main).getAllByRole('heading', { level: 1 });
     expect(h1).toHaveLength(1);
-    expect(h1[0]).toHaveTextContent(projects.find((p) => p.id === 'drone')!.title);
+    expect(h1[0]).toHaveTextContent(projects.find((p) => p.id === 'xray')!.title);
   });
 
   it('sets the document title and the meta description, creating the tag when missing', () => {
@@ -42,20 +42,26 @@ describe('ProjectPage', () => {
   });
 
   it('has a real back link to the project section on the home page', () => {
-    render(<ProjectPage id="drone" />);
+    render(<ProjectPage id="xray" />);
     const back = screen.getByRole('link', { name: /back to overview/i });
-    expect(back).toHaveAttribute('href', '/#drone');
+    expect(back).toHaveAttribute('href', '/#xray');
   });
 
-  it('links to the previous and next project as real anchors, wrapping around', () => {
+  it('links the first project forward only, so one neighbour is never offered twice', () => {
     render(<ProjectPage id="safesurf" />);
-    expect(screen.getByRole('link', { name: /previous project/i })).toHaveAttribute(
-      'href',
-      '/work/drone',
-    );
+    expect(screen.queryByRole('link', { name: /previous project/i })).toBeNull();
     expect(screen.getByRole('link', { name: /next project/i })).toHaveAttribute(
       'href',
       '/work/xray',
+    );
+  });
+
+  it('links the last project back only', () => {
+    render(<ProjectPage id="xray" />);
+    expect(screen.queryByRole('link', { name: /next project/i })).toBeNull();
+    expect(screen.getByRole('link', { name: /previous project/i })).toHaveAttribute(
+      'href',
+      '/work/safesurf',
     );
   });
 
@@ -68,15 +74,15 @@ describe('ProjectPage', () => {
   });
 
   it('opens outbound project links in a new tab, safely', () => {
-    render(<ProjectPage id="drone" />);
-    const live = screen.getAllByRole('link', { name: /live demo/i })[0]!;
-    expect(live).toHaveAttribute('href', 'https://ilay-fisher.github.io/drone-obstacle-sandbox/');
+    render(<ProjectPage id="safesurf" />);
+    const live = screen.getAllByRole('link', { name: /safesurfsite\.com/ })[0]!;
+    expect(live).toHaveAttribute('href', 'https://safesurfsite.com');
     expect(live).toHaveAttribute('target', '_blank');
     expect(live).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
   it('ends with a contact call to action that uses the profile email', () => {
-    render(<ProjectPage id="drone" />);
+    render(<ProjectPage id="xray" />);
     expect(screen.getByRole('link', { name: /email ilay/i })).toHaveAttribute(
       'href',
       'mailto:ilay3002@gmail.com',
@@ -84,7 +90,7 @@ describe('ProjectPage', () => {
   });
 
   it('ends with the same contact panel as the home page, without the hero wit line', () => {
-    render(<ProjectPage id="drone" />);
+    render(<ProjectPage id="xray" />);
     const contact = document.getElementById('contact')!;
     expect(within(contact).getByRole('heading', { name: /get in touch/i })).toBeInTheDocument();
     expect(within(contact).getByTestId('contact-email')).toHaveTextContent('ilay3002@gmail.com');
@@ -101,7 +107,7 @@ describe('ProjectPage', () => {
   });
 
   it('nav links on a project page point at the home page sections', () => {
-    render(<ProjectPage id="drone" />);
+    render(<ProjectPage id="xray" />);
     const nav = screen.getByRole('navigation', { name: 'Sections' });
     expect(within(nav).getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
       'href',

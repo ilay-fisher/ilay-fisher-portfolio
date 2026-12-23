@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import App from './App';
 
-const ORDER = ['top', 'about', 'safesurf', 'xray', 'drone', 'experience', 'ai', 'contact'];
+const ORDER = ['top', 'about', 'safesurf', 'xray', 'experience', 'ai', 'contact'];
 
 describe('App', () => {
   it('composes the eight sections in contract order inside main', () => {
@@ -20,7 +20,7 @@ describe('App', () => {
 
   it('exposes the demo test ids from CONTRACTS.md', () => {
     const { getByTestId } = render(<App />);
-    for (const id of ['hero-canvas', 'safesurf-demo', 'drone-demo', 'xray-demo']) {
+    for (const id of ['hero-canvas', 'safesurf-demo', 'xray-demo']) {
       expect(getByTestId(id)).toBeInTheDocument();
     }
   });

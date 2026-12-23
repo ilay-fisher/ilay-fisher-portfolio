@@ -44,7 +44,7 @@ describe('firebase.json hosting', () => {
     for (const p of [
       '/',
       '/index.html',
-      '/work/drone',
+      '/work/xray',
       '/work/safesurf',
       '/work/nope',
       '/anything',
@@ -60,7 +60,7 @@ describe('firebase.json hosting', () => {
   });
 
   it('keeps images on a one-day cache', () => {
-    expect(cacheControl('/images/projects/drone-sandbox.webp')).toBe('public, max-age=86400');
+    expect(cacheControl('/images/projects/xray-haiku-u2.webp')).toBe('public, max-age=86400');
   });
 
   it('puts the catch-all no-cache rule before the asset and image rules', () => {

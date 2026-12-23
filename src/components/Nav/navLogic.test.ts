@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { pickActive, scrollProgress } from './navLogic';
 
-const order = ['about', 'safesurf', 'drone'] as const;
+const order = ['about', 'safesurf', 'xray'] as const;
 
 describe('pickActive', () => {
   it('returns null when nothing crosses the band (hero)', () => {

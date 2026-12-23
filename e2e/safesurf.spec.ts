@@ -192,7 +192,7 @@ for (const width of [360, 390, 768, 1000, 1440]) {
     const measure = () =>
       page.evaluate(() => ({
         scrollHeight: document.documentElement.scrollHeight,
-        drone: (document.querySelector('#drone') as HTMLElement | null)?.offsetTop ?? -1,
+        below: (document.querySelector('#xray') as HTMLElement | null)?.offsetTop ?? -1,
         rig: Math.round(
           document.querySelector('[data-testid="safesurf-demo"]')?.getBoundingClientRect().height ??
             -1,

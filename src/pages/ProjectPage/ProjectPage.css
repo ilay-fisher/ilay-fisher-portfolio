@@ -179,12 +179,15 @@
   gap: var(--space-4);
   padding-block: var(--space-7);
 }
-.case__pager .case-key:last-child {
+.case__pager .case-key[data-direction='forward'] {
   justify-self: end;
 }
 @media (min-width: 720px) {
   .case__pager {
     grid-template-columns: 1fr 1fr;
+  }
+  .case__pager .case-key[data-direction='forward'] {
+    grid-column: 2;
   }
   .case__how {
     grid-template-columns: repeat(2, minmax(0, 1fr));

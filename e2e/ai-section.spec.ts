@@ -7,7 +7,7 @@ test.use({ reducedMotion: 'reduce' });
 test('the AI section sits after Experience with three cards', async ({ page }) => {
   await page.goto('/');
   const ids = await page.$$eval('main > section', (els) => els.map((e) => e.id));
-  expect(ids).toEqual(['top', 'about', 'safesurf', 'xray', 'drone', 'experience', 'ai', 'contact']);
+  expect(ids).toEqual(['top', 'about', 'safesurf', 'xray', 'experience', 'ai', 'contact']);
   const section = page.locator('#ai');
   await expect(
     section.getByRole('heading', { level: 2, name: 'AI and agent workflows' }),
@@ -25,17 +25,17 @@ test('the AI section sits after Experience with three cards', async ({ page }) =
   await expect(cards.locator('a')).toHaveCount(0);
 });
 
-test('the projects run SafeSurf, X-Ray Lens, Drone', async ({ page }) => {
+test('the projects run SafeSurf, X-Ray Lens', async ({ page }) => {
   await page.goto('/');
   const ids = await page.$$eval('main > section.project', (els) => els.map((e) => e.id));
-  expect(ids).toEqual(['safesurf', 'xray', 'drone']);
+  expect(ids).toEqual(['safesurf', 'xray']);
   const cases = await page.$$eval('section.project [data-testid="bench-label"]', (els) =>
     els.map((e) => /CASE-\d+/.exec(e.textContent ?? '')?.[0]),
   );
-  expect(cases).toEqual(['CASE-01', 'CASE-02', 'CASE-03']);
+  expect(cases).toEqual(['CASE-01', 'CASE-02']);
 });
 
-test('the nav lists About, SafeSurf, X-Ray, Drone, Experience, AI', async ({ page }) => {
+test('the nav lists About, SafeSurf, X-Ray, Experience, AI', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Sections' });
@@ -43,7 +43,6 @@ test('the nav lists About, SafeSurf, X-Ray, Drone, Experience, AI', async ({ pag
     'About',
     'SafeSurf',
     'X-Ray',
-    'Drone',
     'Experience',
     'AI',
   ]);
@@ -64,23 +63,17 @@ test('the AI nav link lands on the section', async ({ page }) => {
 });
 
 test('the case pages walk in the new order', async ({ page }) => {
-  await page.goto('/work/drone');
+  await page.goto('/work/safesurf');
+  await expect(page.getByRole('link', { name: /previous project/i })).toHaveCount(0);
   await expect(page.getByRole('link', { name: /next project/i })).toHaveAttribute(
-    'href',
-    '/work/safesurf',
-  );
-  await expect(page.getByRole('link', { name: /previous project/i })).toHaveAttribute(
     'href',
     '/work/xray',
   );
   await page.goto('/work/xray');
+  await expect(page.getByRole('link', { name: /next project/i })).toHaveCount(0);
   await expect(page.getByRole('link', { name: /previous project/i })).toHaveAttribute(
     'href',
     '/work/safesurf',
-  );
-  await expect(page.getByRole('link', { name: /next project/i })).toHaveAttribute(
-    'href',
-    '/work/drone',
   );
 });
 

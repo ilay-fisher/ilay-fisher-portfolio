@@ -27,13 +27,12 @@ export function fxPolicy(env: { reduced: boolean; finePointer: boolean }): FxPol
   };
 }
 
-export type Mood = 'hero' | 'about' | 'cool' | 'signal' | 'deep';
+export type Mood = 'hero' | 'about' | 'cool' | 'deep';
 
 const MOODS: Record<string, Mood> = {
   top: 'hero',
   about: 'about',
   safesurf: 'cool',
-  drone: 'signal',
   xray: 'about',
   experience: 'cool',
   contact: 'deep',

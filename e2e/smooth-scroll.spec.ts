@@ -11,7 +11,6 @@ const NAV = [
   ['About', 'about'],
   ['SafeSurf', 'safesurf'],
   ['X-Ray', 'xray'],
-  ['Drone', 'drone'],
   ['Experience', 'experience'],
   ['AI', 'ai'],
   ['Get in touch', 'contact'],

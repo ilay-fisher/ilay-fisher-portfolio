@@ -83,11 +83,11 @@ describe('catalogue allowed list and importance order', () => {
 });
 
 describe('body counts per breakpoint', () => {
-  const PROJECT_PIECES = ['drone', 'lens', 'logo', 'shield'];
+  const PROJECT_PIECES = ['lens', 'logo', 'shield'];
 
-  it('desktop has 30 bodies: 25 skill pieces, the LinkedIn piece and the 4 project pieces, nothing generic', () => {
+  it('desktop has 29 bodies: 25 skill pieces, the LinkedIn piece and the 3 project pieces, nothing generic', () => {
     const c = buildCatalogue('desktop');
-    expect(c).toHaveLength(30);
+    expect(c).toHaveLength(29);
     expect(keys(c)).toHaveLength(25);
     expect(
       hardware(c)
@@ -96,17 +96,17 @@ describe('body counts per breakpoint', () => {
     ).toEqual(PROJECT_PIECES);
   });
 
-  it('mobile has 18 bodies, fewer than desktop, and still has the project pieces', () => {
+  it('mobile has 17 bodies, fewer than desktop, and still has the project pieces', () => {
     const c = buildCatalogue('mobile');
-    expect(c).toHaveLength(18);
+    expect(c).toHaveLength(17);
     expect(keys(c)).toHaveLength(13);
     const kinds = hardware(c).map((s) => s.kind);
-    for (const k of ['logo', 'shield', 'drone', 'lens']) expect(kinds).toContain(k);
+    for (const k of ['logo', 'shield', 'lens']) expect(kinds).toContain(k);
   });
 
   it('lite sets (software renderers, lowest quality) are smaller still', () => {
-    expect(buildCatalogue('desktop', true)).toHaveLength(20);
-    expect(buildCatalogue('mobile', true)).toHaveLength(15);
+    expect(buildCatalogue('desktop', true)).toHaveLength(19);
+    expect(buildCatalogue('mobile', true)).toHaveLength(14);
     expect(buildCatalogue('desktop', true).length).toBeLessThan(buildCatalogue('desktop').length);
     expect(buildCatalogue('mobile', true).length).toBeLessThan(buildCatalogue('mobile').length);
   });
@@ -115,7 +115,7 @@ describe('body counts per breakpoint', () => {
     for (const bp of ['desktop', 'mobile'] as const)
       for (const lite of [false, true])
         for (const s of buildCatalogue(bp, lite))
-          expect(['key', 'token', 'badge', 'shield', 'logo', 'drone', 'lens']).toContain(s.kind);
+          expect(['key', 'token', 'badge', 'shield', 'logo', 'lens']).toContain(s.kind);
   });
 
   it('has unique ids and positive masses and sizes', () => {
@@ -180,7 +180,7 @@ describe('piece sizes per breakpoint', () => {
     expect(gh.radius).toBeGreaterThanOrEqual(plate / 2);
   });
 
-  it('keeps the logo, drone, lens and shield big enough to read at a glance (at least a tier B token)', () => {
+  it('keeps the logo, lens and shield big enough to read at a glance (at least a tier B token)', () => {
     const c = buildCatalogue('desktop');
     const dim = (s: ObjectSpec) => Math.max(s.size.w, s.size.d);
     const tierB = Math.min(
@@ -188,7 +188,7 @@ describe('piece sizes per breakpoint', () => {
         .filter((s) => s.tier === 'B')
         .map(dim),
     );
-    for (const kind of ['logo', 'drone', 'lens', 'shield'])
+    for (const kind of ['logo', 'lens', 'shield'])
       expect(dim(c.find((s) => s.kind === kind)!)).toBeGreaterThanOrEqual(tierB);
   });
 
@@ -322,11 +322,11 @@ describe('die-cut tokens and keycaps', () => {
 });
 
 describe('one piece per project', () => {
-  it('has exactly one piece for each of SafeSurf, SafeGuard, Drone Sandbox and X-Ray at every size', () => {
+  it('has exactly one piece for each of SafeSurf, SafeGuard and X-Ray at every size', () => {
     for (const bp of ['desktop', 'mobile'] as const)
       for (const lite of [false, true]) {
         const names = hardware(buildCatalogue(bp, lite)).map((s) => s.name);
-        expect(names.sort()).toEqual(['Drone Sandbox', 'SafeGuard', 'SafeSurf', 'X-Ray']);
+        expect(names.sort()).toEqual(['SafeGuard', 'SafeSurf', 'X-Ray']);
       }
   });
 });
@@ -348,9 +348,8 @@ describe('accessible names and project pieces', () => {
     const h = (kind: string) => hardware(buildCatalogue('desktop')).find((s) => s.kind === kind)!;
     expect(h('logo').href).toBe('#safesurf');
     expect(h('shield').href).toBe('#safesurf');
-    expect(h('drone').href).toBe('#drone');
     expect(h('lens').href).toBe('#xray');
-    for (const kind of ['logo', 'shield', 'drone', 'lens'])
+    for (const kind of ['logo', 'shield', 'lens'])
       expect(h(kind).description).toMatch(/double-click or press enter/i);
     for (const s of keys(buildCatalogue('desktop'))) expect(s.href).toBeNull();
     expect(buildCatalogue('desktop').find((s) => s.id === 'linkedin')!.href).toBeNull();
@@ -386,9 +385,6 @@ describe('accessible names and project pieces', () => {
     expect(chipLabel(all.find((s) => s.id === 'token-kotlin')!)).toBe('Kotlin');
     expect(chipLabel(all.find((s) => s.id === 'logo')!)).toBe('SafeSurf · double-click to open');
     expect(chipLabel(all.find((s) => s.id === 'shield')!)).toBe('SafeGuard · double-click to open');
-    expect(chipLabel(all.find((s) => s.id === 'drone')!)).toBe(
-      'Drone Sandbox · double-click to open',
-    );
     expect(chipLabel(all.find((s) => s.id === 'lens')!)).toBe('X-Ray · double-click to open');
   });
 });

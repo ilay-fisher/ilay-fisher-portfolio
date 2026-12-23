@@ -142,7 +142,7 @@ describe('hero physics', () => {
   it('gives the project pieces real collision shapes that fall asleep inside the walls', () => {
     const s = setup(11);
     run(s, 9);
-    for (const id of ['logo', 'drone', 'lens', 'shield']) {
+    for (const id of ['logo', 'lens', 'shield']) {
       const b = s.world.get(id)!;
       expect(b, id).toBeDefined();
       expect(b.asleep, id).toBe(true);
@@ -247,7 +247,7 @@ describe('hero physics: a loose scatter, not a heap', () => {
       expect(s.world.allAsleep(), `seed ${seed} asleep`).toBe(true);
       const states = s.world.snapshot();
       const thick = Math.max(...s.specs.map((x) => x.size.h));
-      // Nothing rests on top of another piece (a keycap is at most 0.45 thick, a drone 0.4 tall).
+      // Nothing rests on top of another piece (a keycap is at most 0.45 thick).
       const stacked = states.filter((b) => b.pos.y > thick * 1.1);
       expect(stacked.length, `stacked (seed ${seed})`).toBeLessThanOrEqual(2);
       const g = gaps(s);

@@ -16,7 +16,6 @@ GL or canvas shell that is screenshot-tested in Playwright.
 | A Hero text paint        | Canvas-2D text raster, CPU Euclidean distance transform (EDT) to a balloon height profile, capsule-stamped paint buffer (ping-pong, half-float) with decay and diffusion, damped-wave ripple, normals from height gradient, procedural matcap plus fresnel/spec | OGL                      | High       | CSS gradient text with `background-clip:text` and text-shadow; same shader rendered once for reduced motion |
 | B SafeSurf dissolve      | One shared WebGL2 canvas over the mock page, one quad per `<img>`, baked-noise threshold with emissive edge, CPU-spawned ember points                                                                                                                           | OGL                      | Medium     | CSS opacity/blur/scale swap to a "blocked" tile; instant swap for reduced motion                            |
 | C Voronoi glass          | Fragment-shader jittered-grid Voronoi, per-cell offset/refraction, IQ border distance for edges                                                                                                                                                                 | OGL (same stage)         | Medium     | Static image with CSS cracks overlay (SVG)                                                                  |
-| D Drone grid             | Canvas 2D, cached static layer, 40x24 `ImageData` heat layer scaled up, arc-length drone motion with critically damped follow                                                                                                                                   | none                     | Medium     | Not needed (2D canvas); reduced motion drops easing and flashes                                             |
 | E Before/after + heatmap | Stacked `<img>` with `clip-path: inset()`, native `input[type=range]` overlay, 320 px absdiff, blur, LUT colormap, SVG ROI boxes                                                                                                                                | none                     | Low-medium | Heatmap precomputed as a PNG if `getImageData` fails                                                        |
 | F Motion system          | GSAP (core + ScrollTrigger + SplitText) driven by Lenis                                                                                                                                                                                                         | gsap, @gsap/react, lenis | Medium     | Native scroll, content visible, no transforms                                                               |
 | G WebGL layer            | OGL behind a small `GlStage` wrapper                                                                                                                                                                                                                            | ogl                      | n/a        | See H                                                                                                       |
@@ -391,53 +390,6 @@ reverse. 18 to 30 cells across the long axis. Use the same `GlStage` as B if bot
 a third lazy context (budget fine, see G). Fallback: static image with an SVG crack overlay. Reduced motion: show the
 shattered frame statically. Sources: IQ above; Book of Shaders cellular noise https://thebookofshaders.com/12/ .
 
-## 6. D. Grid pathfinding in Canvas 2D (drone)
-
-### 6.1 Layers and drawing
-
-Three canvases stacked in one wrapper, all sized `cssW*dpr` by `cssH*dpr`, `ctx.setTransform(dpr,0,0,dpr,0,0)`:
-
-| Layer  | Redraw when         | How                                                                                                                                                                                                                                                                              |
-| ------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bg`   | resize              | grid lines and background, cached; one `drawImage` from an offscreen canvas                                                                                                                                                                                                      |
-| `heat` | search steps reveal | 40x24 `ImageData` (960 px) filled from a `Uint8Array` via a 256-entry colour LUT, `putImageData` to a 40x24 offscreen canvas, then one `drawImage` scaled up with `imageSmoothingEnabled = false` (or true with a blur for a soft look). One draw call instead of 960 `fillRect` |
-| `fg`   | each animated frame | obstacles (dirty cells only), path polyline, drone, flash                                                                                                                                                                                                                        |
-
-- Snap the cell size to an integer number of **device** pixels: `cell = Math.floor(cssW*dpr/40)`, centre the grid, draw
-  1 px lines at `+0.5` offsets. Prevents blurry lines at fractional DPR (1.25, 1.5).
-- Drive the loop with `useRafLoop` and a dirty flag: no animation active means no frames. Pause off-screen.
-- Heat: `Uint8Array heat[960]`, set to 255 when a cell is expanded, decay `*= 0.985` per frame on a time basis;
-  colour from an inferno-like 6-stop LUT built once. Reveal search order progressively at 1 expansion per 6 to 10 ms from
-  the planner's recorded `expansionOrder` so the viewer sees it think; the planner itself runs synchronously (960
-  cells is microseconds).
-
-### 6.2 Path and drone motion
-
-- Plan on the grid (A* with 8-neighbour and octile heuristic, D* Lite for incremental). Pure TS, no DOM, tested against
-  known grids and for re-plan equivalence with a fresh A* on random obstacle edits.
-- Display smoothing: Chaikin corner cutting (2 iterations) of the polyline for the drawn path; the plan stays on cells.
-- Drone follows by arc length: precompute cumulative lengths `s[i]`; keep `s_drone` and a lookahead `s_target = s_drone + L`.
-  Use critically damped follow `smoothDamp(current, target, velocity, smoothTime ~0.18, maxSpeed)` rather than
-  time-parametrised tweens: on **re-plan** the drone keeps its position and velocity and just receives a new path, so
-  there is no teleport or restart ease. Heading: lerp the angle along the shortest arc (`atan2(sin d, cos d)`).
-- Re-plan flash: new obstacle cell scales 1.5 to 1 with `expo.out` in 280 ms and fills red; the old path fades
-  (`globalAlpha` 1 to 0 over 250 ms) in red while the new path draws in via `setLineDash([len, len])` with
-  `lineDashOffset` going `len -> 0` (500 ms, `power2.out`). Reduced motion: no scale, no draw-in, instant swap, keep a
-  short colour change for the information.
-- Pre-render the drone sprite once to an offscreen canvas at device scale; per frame `drawImage` with rotate.
-
-### 6.3 Obstacle placement by drag
-
-Pointer events with `setPointerCapture`; convert to cell with the snapped geometry; the first cell decides paint or erase
-(toggle) for the whole drag; fill the gap between consecutive pointer samples with Bresenham so fast drags leave no holes;
-re-plan once per animation frame at most (coalesce). Keyboard: arrow keys move a focus cell, Space/Enter toggles an
-obstacle, with `aria-live="polite"` status ("path found, 38 steps" or "no path"). Touch: `touch-action: none` on the grid
-steals page scroll on phones; add an explicit "Draw / Scroll" toggle on touch devices instead of always capturing.
-
-Sources: MDN canvas optimisation https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas ;
-Red Blob Games grid pathfinding (A*, heuristics) https://www.redblobgames.com/pathfinding/a-star/introduction.html
-**[URL not fetched here; well-known]**.
-
 ## 7. E. Before/after split slider with heatmap (X-Ray)
 
 ### 7.1 Compositing choice
@@ -561,7 +513,7 @@ off, programmatic scrolls jump); anchor links need `anchors: true` or `scrollTo`
 because Lenis drives native scroll; `position: fixed` can lag on pre-M1 Safari; CSS scroll-snap is unsupported; nested
 scrollers need `data-lenis-prevent`; Safari caps rAF at 60 FPS (30 in low-power mode). Import `lenis/dist/lenis.css`.
 
-Nav links must use `lenis.scrollTo('#drone', { offset: -72 })` or anchors mode, and update `location.hash` with
+Nav links must use `lenis.scrollTo('#xray', { offset: -72 })` or anchors mode, and update `location.hash` with
 `history.replaceState` so deep links work after reload.
 
 ### 8.3 Reveals and split text
@@ -698,7 +650,7 @@ Recommendations:
    external reference.
 2. **iOS float targets.** Paint and ripple need RGBA16F; RGBA8 fallback works but needs the subtractive decay. Test on a
    real iPhone; none was available to verify here.
-3. **Touch drawing versus scroll** in the hero and drone grid. Chosen defaults: `pan-y` on the hero (vertical drags scroll),
+3. **Touch drawing versus scroll** in the hero. Chosen defaults: `pan-y` on the hero (vertical drags scroll),
    explicit draw mode on the grid.
 4. **HTML-in-Canvas** is Chromium-only (Chrome 157, shipped Nov 2026). Treated as optional; the secondary-source API
    reference should be rechecked against Chrome docs if anyone adopts it.

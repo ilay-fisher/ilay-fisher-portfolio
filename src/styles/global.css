@@ -331,16 +331,6 @@ samp {
   --signal-y: -10vh;
   --signal-s: 0.7;
 }
-.ambient[data-mood='signal'] {
-  --key-x: 10vw;
-  --key-y: 6vh;
-  --key-s: 0.9;
-  --deep-x: -20vw;
-  --deep-y: -14vh;
-  --signal-x: -18vw;
-  --signal-y: 14vh;
-  --signal-s: 1.5;
-}
 @keyframes pool-drift {
   from {
     transform: translate3d(-2.5%, -2%, 0) scale(1);

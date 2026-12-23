@@ -35,10 +35,10 @@ function Shot({ media }: { media: CaseMedia }) {
   );
 }
 
-/** The project that comes `step` places after `id`, wrapping around the list. */
-function neighbour(id: ProjectId, step: 1 | -1): Project {
+/** The project that comes `step` places after `id`, or undefined past either end of the list. */
+function neighbour(id: ProjectId, step: 1 | -1): Project | undefined {
   const at = projects.findIndex((p) => p.id === id);
-  return projects[(at + step + projects.length) % projects.length]!;
+  return projects[at + step];
 }
 
 /**
@@ -162,12 +162,16 @@ export function ProjectPage({ id }: ProjectPageProps) {
         </Section>
 
         <nav className="container case__pager" aria-label="Projects">
-          <CaseKey href={workPath(prev.id)} direction="back" hint="Previous project">
-            {prev.title}
-          </CaseKey>
-          <CaseKey href={workPath(next.id)} direction="forward" hint="Next project">
-            {next.title}
-          </CaseKey>
+          {prev && (
+            <CaseKey href={workPath(prev.id)} direction="back" hint="Previous project">
+              {prev.title}
+            </CaseKey>
+          )}
+          {next && (
+            <CaseKey href={workPath(next.id)} direction="forward" hint="Next project">
+              {next.title}
+            </CaseKey>
+          )}
         </nav>
 
         <Contact wit={false} className="case-section" />

@@ -53,12 +53,11 @@ describe('Nav', () => {
     expect(NAV_ITEMS.map((i) => i.id)).not.toContain('contact');
   });
 
-  it('lists About, SafeSurf, X-Ray, Drone, Experience, then AI', () => {
+  it('lists About, SafeSurf, X-Ray, Experience, then AI', () => {
     expect(NAV_ITEMS.map((i) => [i.id, i.label])).toEqual([
       ['about', 'About'],
       ['safesurf', 'SafeSurf'],
       ['xray', 'X-Ray'],
-      ['drone', 'Drone'],
       ['experience', 'Experience'],
       ['ai', 'AI'],
     ]);
@@ -93,13 +92,13 @@ describe('Nav', () => {
     render(<Nav />);
     expect(observed.map((e) => e.id)).toEqual([...NAV_ITEMS.map((i) => i.id), 'contact']);
     expect(document.querySelector('[aria-current]')).toBeNull();
-    act(() => ioCb?.([{ target: document.getElementById('drone')!, isIntersecting: true }]));
+    act(() => ioCb?.([{ target: document.getElementById('safesurf')!, isIntersecting: true }]));
     const current = document.querySelectorAll('[aria-current]');
     expect(current).toHaveLength(1);
-    expect(current[0]).toHaveAttribute('href', '#drone');
+    expect(current[0]).toHaveAttribute('href', '#safesurf');
     act(() =>
       ioCb?.([
-        { target: document.getElementById('drone')!, isIntersecting: false },
+        { target: document.getElementById('safesurf')!, isIntersecting: false },
         { target: document.getElementById('xray')!, isIntersecting: true },
       ]),
     );
