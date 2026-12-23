@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectScrolledTo, expectSkipLinkFirstTab } from './helpers';
 
-const IDS = ['top', 'about', 'safesurf', 'xray', 'drone', 'experience', 'ai', 'contact'];
+const IDS = ['top', 'about', 'safesurf', 'xray', 'experience', 'ai', 'contact'];
 
 function trackConsoleErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -39,7 +39,6 @@ test.describe('nav links land on their section', () => {
     ['About', 'about'],
     ['SafeSurf', 'safesurf'],
     ['X-Ray', 'xray'],
-    ['Drone', 'drone'],
     ['Experience', 'experience'],
     ['AI', 'ai'],
     ['Get in touch', 'contact'],
@@ -87,7 +86,7 @@ test('reduced motion still renders everything', async ({ page }) => {
   for (const id of IDS) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
-  for (const t of ['hero-canvas', 'safesurf-demo', 'drone-demo', 'xray-demo']) {
+  for (const t of ['hero-canvas', 'safesurf-demo', 'xray-demo']) {
     await expect(page.getByTestId(t)).toBeVisible();
   }
   const hidden = await page.$$eval(

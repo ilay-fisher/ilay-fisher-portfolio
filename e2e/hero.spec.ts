@@ -84,12 +84,12 @@ test.describe('hero scene @gl-heavy', () => {
   test('is ready already settled, with every body inside the bounds', async ({ page }) => {
     const errors = await openHero(page);
     const ids = await hero(page, (h) => h.ids());
-    // 30 on a wide GPU screen (25 technologies, LinkedIn and 4 projects), 18 on a phone; fewer on software renderers.
+    // 29 on a wide GPU screen (25 technologies, LinkedIn and 3 projects), 17 on a phone; fewer on software renderers.
     expect(ids.length).toBeGreaterThanOrEqual(14);
-    expect(ids.length).toBeLessThanOrEqual(30);
+    expect(ids.length).toBeLessThanOrEqual(29);
     // Everything is a technology or a project: no generic hardware.
     expect(ids.filter((id) => /dial|toggle|switch/.test(id))).toEqual([]);
-    for (const id of ['shield', 'logo', 'drone', 'lens', 'token-github', 'linkedin'])
+    for (const id of ['shield', 'logo', 'lens', 'token-github', 'linkedin'])
       expect(ids).toContain(id);
     expect(ids).not.toContain('lock');
     expect(ids).not.toContain('phone');
@@ -247,7 +247,7 @@ test.describe('hero scene @gl-heavy', () => {
     }
     expect(found, 'a project piece announces how to open it').toBe(true);
     await page.keyboard.press('Enter');
-    await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/#(safesurf|drone|xray)/);
+    await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/#(safesurf|xray)/);
   });
 
   test('as a visitor gets it (live physics, smooth scroll), a real double-click scrolls all the way to the section', async ({
@@ -259,7 +259,6 @@ test.describe('hero scene @gl-heavy', () => {
     const projects = [
       ['logo', '#safesurf'],
       ['shield', '#safesurf'],
-      ['drone', '#drone'],
       ['lens', '#xray'],
     ] as const;
     // One visit: the live drop alone takes tens of seconds on software GL, so it is paid once. Between pieces the page

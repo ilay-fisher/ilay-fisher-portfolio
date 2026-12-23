@@ -4,9 +4,9 @@ import { DemoPlaceholder } from './DemoPlaceholder';
 
 describe('DemoPlaceholder', () => {
   it('carries the test id and says what will go there', () => {
-    render(<DemoPlaceholder testId="drone-demo" label="Drone sandbox" />);
-    const el = screen.getByTestId('drone-demo');
-    expect(el).toHaveTextContent('Drone sandbox');
+    render(<DemoPlaceholder testId="xray-demo" label="X-Ray lens" />);
+    const el = screen.getByTestId('xray-demo');
+    expect(el).toHaveTextContent('X-Ray lens');
     expect(el).toHaveTextContent(/placeholder/i);
   });
 });

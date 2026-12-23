@@ -101,27 +101,8 @@ describe('profile', () => {
 });
 
 describe('projects', () => {
-  it('has exactly the three projects in order', () => {
-    expect(projects.map((p) => p.id)).toEqual(['safesurf', 'xray', 'drone']);
-  });
-
-  it('describes the drone backend as microservices run with Docker Compose', () => {
-    const drone = projects.find((p) => p.id === 'drone')!;
-    expect(drone.stack).toEqual([
-      'C++17',
-      'Emscripten',
-      'WebAssembly',
-      'React',
-      'TypeScript',
-      'Canvas',
-      'Fastify',
-      'Microservices',
-      'PostgreSQL',
-      'Docker Compose',
-    ]);
-    expect(drone.points[2]).toBe(
-      'React, TypeScript and Canvas render at 60 FPS. Behind an API gateway, two Fastify microservices (scenarios and telemetry) each own a PostgreSQL database.',
-    );
+  it('has exactly the two projects in order', () => {
+    expect(projects.map((p) => p.id)).toEqual(['safesurf', 'xray']);
   });
 
   it('has required fields and https links on every project', () => {
@@ -142,7 +123,7 @@ describe('projects', () => {
   });
 
   it('numbers the cases in page order', () => {
-    expect(projects.map((p) => p.caseNo)).toEqual(['CASE-01', 'CASE-02', 'CASE-03']);
+    expect(projects.map((p) => p.caseNo)).toEqual(['CASE-01', 'CASE-02']);
   });
 
   it('shows the on-device image model numbers in the SafeSurf summary block', () => {

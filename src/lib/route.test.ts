@@ -11,20 +11,20 @@ describe('parseRoute', () => {
 
   it('maps /work/<id> to a project page for each known project', () => {
     expect(parseRoute('/work/safesurf')).toEqual({ kind: 'work', id: 'safesurf' });
-    expect(parseRoute('/work/drone')).toEqual({ kind: 'work', id: 'drone' });
+    expect(parseRoute('/work/xray')).toEqual({ kind: 'work', id: 'xray' });
     expect(parseRoute('/work/xray')).toEqual({ kind: 'work', id: 'xray' });
   });
 
   it('ignores a trailing slash and the case of the slug', () => {
-    expect(parseRoute('/work/drone/')).toEqual({ kind: 'work', id: 'drone' });
-    expect(parseRoute('/work/Drone')).toEqual({ kind: 'work', id: 'drone' });
+    expect(parseRoute('/work/xray/')).toEqual({ kind: 'work', id: 'xray' });
+    expect(parseRoute('/work/XRay')).toEqual({ kind: 'work', id: 'xray' });
   });
 
   it('gives not-found for an unknown slug, a bare /work and deeper paths', () => {
     expect(parseRoute('/work/nope')).toEqual({ kind: 'notfound' });
     expect(parseRoute('/work')).toEqual({ kind: 'notfound' });
     expect(parseRoute('/work/')).toEqual({ kind: 'notfound' });
-    expect(parseRoute('/work/drone/extra')).toEqual({ kind: 'notfound' });
+    expect(parseRoute('/work/xray/extra')).toEqual({ kind: 'notfound' });
   });
 
   it('does not treat a prototype key as a project', () => {

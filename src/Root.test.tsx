@@ -12,10 +12,10 @@ describe('Root', () => {
     expect(container.querySelector('main#main > section#top')).not.toBeNull();
   });
 
-  it('renders a project page at /work/drone', async () => {
-    render(<Root pathname="/work/drone" />);
+  it('renders a project page at /work/xray', async () => {
+    render(<Root pathname="/work/xray" />);
     expect(
-      await screen.findByRole('heading', { level: 1, name: /Obstacle-Avoidance/ }),
+      await screen.findByRole('heading', { level: 1, name: /X-Ray Lens/ }),
     ).toBeInTheDocument();
     expect(document.querySelector('main#main > section#top')).toBeNull();
   });

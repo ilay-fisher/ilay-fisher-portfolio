@@ -3,7 +3,6 @@ import { scrollSettled } from './helpers';
 
 const PAGES = [
   { id: 'safesurf', h1: /SafeSurf/ },
-  { id: 'drone', h1: /Obstacle-Avoidance/ },
   { id: 'xray', h1: /X-Ray Lens/ },
 ] as const;
 
@@ -43,14 +42,12 @@ for (const p of PAGES) {
   });
 }
 
-test('next and previous project links walk through the three pages', async ({ page }) => {
+test('next and previous project links walk between the two pages', async ({ page }) => {
   await page.goto('/work/safesurf');
   await page.getByRole('link', { name: /next project/i }).click();
   await expect(page).toHaveURL(/\/work\/xray$/);
-  await page.getByRole('link', { name: /next project/i }).click();
-  await expect(page).toHaveURL(/\/work\/drone$/);
   await page.getByRole('link', { name: /previous project/i }).click();
-  await expect(page).toHaveURL(/\/work\/xray$/);
+  await expect(page).toHaveURL(/\/work\/safesurf$/);
 });
 
 test('the key is a real link: it opens in a new tab on a modified click', async ({
@@ -58,13 +55,13 @@ test('the key is a real link: it opens in a new tab on a modified click', async 
   context,
 }) => {
   await page.goto('/');
-  const key = page.locator('#drone').getByRole('link', { name: /read the case study/i });
+  const key = page.locator('#xray').getByRole('link', { name: /read the case study/i });
   const [popup] = await Promise.all([
     context.waitForEvent('page'),
     key.click({ modifiers: ['ControlOrMeta'] }),
   ]);
   await popup.waitForLoadState();
-  expect(new URL(popup.url()).pathname).toBe('/work/drone');
+  expect(new URL(popup.url()).pathname).toBe('/work/xray');
   await expect(page).toHaveURL(/\/$/);
 });
 
@@ -77,7 +74,7 @@ test('an unknown /work slug shows a not-found page with a link home', async ({ p
 });
 
 test('the nav on a detail page leads to the home page sections', async ({ page }) => {
-  await page.goto('/work/drone');
+  await page.goto('/work/xray');
   await page
     .getByRole('navigation', { name: 'Sections' })
     .getByRole('link', { name: 'Get in touch' })
@@ -114,24 +111,6 @@ test.describe('how-it-works grid at 1440x900', () => {
       }),
     }));
 
-  test('drone: the odd last card spans the full grid width', async ({ page }) => {
-    await page.goto('/work/drone');
-    const { grid, cards } = await boxes(page);
-    expect(cards).toHaveLength(5);
-    expect(Math.abs(cards[4]!.w - grid)).toBeLessThanOrEqual(2);
-    expect(cards[4]!.y).toBeGreaterThan(cards[2]!.y);
-  });
-
-  test('drone: the spanning card body keeps the same measure as card 1', async ({ page }) => {
-    await page.goto('/work/drone');
-    const w = await page
-      .locator('.case__how')
-      .evaluate((ol) =>
-        [0, 4].map((i) => ol.children[i]!.querySelector('p')!.getBoundingClientRect().width),
-      );
-    expect(Math.abs(w[1]! - w[0]!)).toBeLessThanOrEqual(1);
-  });
-
   test('xray: four cards stay 2x2', async ({ page }) => {
     await page.goto('/work/xray');
     const { grid, cards } = await boxes(page);
@@ -154,7 +133,7 @@ test.describe('how-it-works grid at 1440x900', () => {
 test.describe('entrance with motion', () => {
   test.use({ reducedMotion: 'no-preference' });
   test('the page content arrives and ends fully visible', async ({ page }) => {
-    await page.goto('/work/drone');
+    await page.goto('/work/xray');
     const intro = page.getByTestId('case-intro');
     await expect
       .poll(() => intro.evaluate((e) => getComputedStyle(e).opacity), { timeout: 5000 })
